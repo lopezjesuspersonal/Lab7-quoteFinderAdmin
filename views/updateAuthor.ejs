@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+    <title>Update Author</title>
+</head>
+<body>
+    <%- include("partials/nav.ejs") %>
+    <h1>Updating Author</h1>
+
+    <form action="/updateAuthor" method="POST">
+        <input type="hidden" name="authorId" value="<%=authorInfo[0].authorId%>">
+        First Name: <input type="text" name="firstName" value="<%= authorInfo[0].firstName %>"> <br>
+        Last Name: <input type="text" name="lastName" value="<%= authorInfo[0].lastName %>"> <br>
+        Date of Birth: <input type="date" name="dob" value="<%= authorInfo[0].ISOdob %>"> <br>
+        Date of Death: <input type="date" name="dod" value="<%= authorInfo[0].ISOdod %>"> <br>
+        Sex:
+            <input type="radio" id="male" value="M" name="sex"
+                <% if (authorInfo[0].sex=="M") { %>
+                    checked
+                <% } %>
+            > <label for="male">Male</label>
+            <input type="radio" id="female" value="F" name="sex"
+                <%=(authorInfo[0].sex=="F") ? "checked" : ""%>
+            > <label for="female">Female</label> <br>
+        <!-- Sex: <select name="" id="">
+            <option 
+                <%=(authorInfo[0].sex=="M")?"selected":""%>
+                value="M">Male</option>
+                <option 
+                <%=(authorInfo[0].sex=="F")?"selected":""%>
+                value="F">Female</option>
+             </select> <br> -->
+        Profession: <input type="text" name="profession" value="<%= authorInfo[0].profession %>"> <br>
+        Country: <input type="text" name="country" value="<%=authorInfo[0].country%>"> <br>
+        Portrait URL: <textarea name="portrait"><%=authorInfo[0].portrait%></textarea> <br>
+        Biography: <textarea rows="5" cols="20" name="biography"><%= authorInfo[0].biography %></textarea> <br>
+        <button>Update Author</button>
+    </form>
+
+    <footer>
+        <%- include("partials/footer.ejs") %>
+    </footer>
+
+</body>
+</html>

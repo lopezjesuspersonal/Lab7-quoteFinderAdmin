@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+    <title>Quotes</title>
+</head>
+<body>
+    <%- include("partials/nav.ejs") %>
+    <h1>Update/Delete Quotes</h1>
+
+    <% for (let i of quotes) { %>
+        <a href="/updateQuote?quoteId=<%=i.quoteId%>">Update</a>
+        <a href="/deleteQuote?quoteId=<%=i.quoteId%>">Delete</a>
+        <%=i.quote%> <br>
+    <% } %>
+
+    <footer>
+        <%- include("partials/footer.ejs") %>
+    </footer>
+</body>
+</html>
